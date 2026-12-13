@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HopePride Of Cheese - Loading</title>
+<style>
+:root{--gold:#ffc83d;--gold2:#ff9f1c;--fg:#f6f1e6;--bar:clamp(64px,12vh,120px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{color:var(--fg);font-family:"Segoe UI","Trebuchet MS",Arial,sans-serif;position:relative}
+.layer{position:fixed;inset:0}
+/* scenes with ken burns */
+.scene{opacity:0;transition:opacity 1.8s ease;transform-origin:50% 60%}
+.scene.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.s0{background:radial-gradient(70% 60% at 70% 30%,#ff6a3d 0,transparent 60%),linear-gradient(#1b1038,#4a1d5c 55%,#ff7a45)}
+.s1{background:radial-gradient(60% 55% at 30% 35%,#ffd45a 0,transparent 62%),linear-gradient(#1a1204,#5c3a07 55%,#ffb02e)}
+.s2{background:radial-gradient(60% 55% at 60% 25%,#46a0ff 0,transparent 60%),linear-gradient(#030818,#0b2a5c 60%,#1f6fd1)}
+.s3{background:radial-gradient(60% 60% at 50% 40%,#ff3030 0,transparent 62%),linear-gradient(#150303,#5a0b0b 60%,#c4301c)}
+.sky svg{position:absolute;left:0;bottom:0;width:100%;height:55%}
+.sky.b{animation:pan 40s linear infinite alternate}.sky.f{animation:pan 24s linear infinite alternate-reverse}
+@keyframes pan{from{transform:translateX(-2%) scale(1.04)}to{transform:translateX(2%) scale(1.04)}}
+#fx{z-index:3}
+.grain{z-index:4;opacity:.16;mix-blend-mode:overlay;animation:gr .5s steps(4) infinite;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+@keyframes gr{25%{background-position:-30px 20px}50%{background-position:40px -25px}75%{background-position:-15px -40px}}
+.vig{z-index:5;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%)}
+.sweep{z-index:5;background:linear-gradient(105deg,transparent 40%,rgba(255,220,140,.10) 50%,transparent 60%);transform:translateX(-120%);animation:sw 7s ease-in-out 2s infinite}
+@keyframes sw{to{transform:translateX(120%)}}
+/* letterbox */
+.bar{position:fixed;left:0;right:0;height:var(--bar);background:#000;z-index:7;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.bar.t{top:0;transform:translateY(-100%)}.bar.bt{bottom:0;transform:translateY(100%)}
+.go .bar{transform:none}
+/* title */
+.title{z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.pre{font-size:clamp(10px,1.4vw,15px);letter-spacing:.55em;text-transform:uppercase;opacity:0;margin-bottom:2.2vh}
+.logo{font-size:clamp(34px,8.5vw,120px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:0;transform:scale(1.12);filter:blur(14px)}
+.logo b{display:block;font-size:.62em;letter-spacing:.34em;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff1b0,var(--gold));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;filter:drop-shadow(0 0 22px rgba(255,200,61,.55))}
+@keyframes shine{to{background-position:-220% 0}}
+.sub{margin-top:3vh;font-size:clamp(11px,1.5vw,16px);letter-spacing:.4em;text-transform:uppercase;opacity:0}
+.go .pre{animation:fi 1.6s 1.4s forwards}
+.go .logo{animation:lg 2.2s 2.0s cubic-bezier(.2,.7,.2,1) forwards,gl 6s 5s infinite}
+.go .sub{animation:fi 1.6s 3.4s forwards}
+@keyframes fi{to{opacity:.85}}
+@keyframes lg{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes gl{0%,94%,100%{transform:none;text-shadow:none}95%{transform:translateX(-4px);text-shadow:3px 0 #f0f,-3px 0 #0ff}97%{transform:translateX(4px);text-shadow:-3px 0 #f0f,3px 0 #0ff}}
+/* bottom ui (inside letterbox) */
+.ui{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:8;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);opacity:0;transition:opacity 1s 2.2s}
+.go .ui{opacity:1}
+.cap{font-size:clamp(10px,1.2vw,13px);letter-spacing:.35em;color:var(--gold);text-transform:uppercase;min-height:1.4em}
+.tip{margin-top:6px;font-size:clamp(12px,1.4vw,15px);opacity:.85;transition:opacity .4s}
+.pct{font-size:clamp(24px,4vw,46px);font-weight:200;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.pct small{font-size:.4em;opacity:.6;margin-left:4px}
+.line{position:fixed;left:0;right:0;bottom:var(--bar);height:3px;z-index:8;background:rgba(255,255,255,.1)}
+.line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));box-shadow:0 0 16px 2px rgba(255,200,61,.8);transition:width .3s}
+.top{position:fixed;top:0;left:0;right:0;height:var(--bar);z-index:8;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity 1s 2.2s}
+.go .top{opacity:.85}
+.top span i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37e07a;margin-right:10px;box-shadow:0 0 10px #37e07a;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+button{pointer-events:auto;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+input[type=range]{width:70px;accent-color:var(--gold);vertical-align:middle;margin-right:8px}
+/* outro */
+.fade{z-index:9;background:#000;opacity:0;pointer-events:none;transition:opacity 1s ease}
+.out .fade{opacity:1}
+.out .logo{transition:transform 1s,filter 1s;transform:scale(1.2)!important;filter:blur(6px)!important}
+@media (prefers-reduced-motion:reduce){.grain,.sweep,.sky{animation:none}.scene.on{animation:none}}
+</style></head><body>
+<div id="scenes"></div>
+<div class="layer sky b"><svg id="sk1" viewBox="0 0 1600 400" preserveAspectRatio="none"></svg></div>
+<div class="layer sky f"><svg id="sk2" viewBox="0 0 1600 400" preserveAspectRatio="none"></svg></div>
+<canvas id="fx" class="layer"></canvas>
+<div class="layer grain"></div><div class="layer vig"></div><div class="layer sweep"></div>
+<div class="layer title"><div class="pre">HopePride presents</div><div class="logo">HopePride<b>Of Cheese</b></div><div class="sub">Deathmatch &bull; v4.7</div></div>
+<div class="bar t"></div><div class="bar bt"></div>
+<div class="top"><span><i></i>Server online</span><span><input type="range" id="vol" min="0" max="100" value="40"><button id="mute">Music</button></span></div>
+<div class="line"><i id="fill"></i></div>
+<div class="ui"><div><div class="cap" id="cap"></div><div class="tip" id="tip"></div></div><div class="pct"><span id="pct">0</span><small>%</small></div></div>
+<div class="layer fade"></div>
+<audio id="bgm" loop><!-- <source src="music.mp3" type="audio/mpeg"> --></audio>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},rnd=Math.random;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+// scenes
+var sc=$("scenes"),S=[];for(var i=0;i<4;i++){var d=document.createElement("div");d.className="layer scene s"+i;sc.appendChild(d);S.push(d);}
+var caps=["Chapter I - Arrival","Chapter II - The Arena","Chapter III - Rivals","Chapter IV - Glory"];
+// skyline (two parallax layers)
+function sky(id,col,min,max,w){var s=$(id),x=0,h="";while(x<1600){var bw=w*(.6+rnd()),bh=min+rnd()*(max-min);h+='<rect x="'+x+'" y="'+(400-bh)+'" width="'+bw+'" height="'+bh+'" fill="'+col+'"/>';
+if(rnd()<.5)for(var k=0;k<3;k++)h+='<rect x="'+(x+6+k*14)+'" y="'+(400-bh+12+rnd()*bh*.5)+'" width="5" height="7" fill="rgba(255,210,120,'+(.25+rnd()*.5)+')"/>';x+=bw+2;}s.innerHTML=h;}
+sky("sk1","rgba(8,6,14,.78)",90,230,70);sky("sk2","#05040a",40,150,95);
+// embers
+var cv=$("fx"),c=cv.getContext("2d"),P=[],W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rs();addEventListener("resize",rs);
+for(var n=0;n<(reduce?0:80);n++)P.push({x:rnd()*W,y:rnd()*H,r:.6+rnd()*2.2,v:.25+rnd()*.9,s:rnd()*6,a:.2+rnd()*.7});
+(function loop(){c.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.y-=p.v;p.s+=.02;p.x+=Math.sin(p.s)*.4;if(p.y<-5){p.y=H+5;p.x=rnd()*W;}
+c.beginPath();c.fillStyle="rgba(255,"+(170+p.r*25|0)+",60,"+p.a+")";c.shadowColor="rgba(255,190,60,.9)";c.shadowBlur=8;c.arc(p.x,p.y,p.r,0,6.3);c.fill();}requestAnimationFrame(loop);})();
+// typewriter caption
+var cap=$("cap"),tw;function type(t){clearInterval(tw);var i=0;cap.textContent="";tw=setInterval(function(){cap.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tw);},45);}
+// tips
+var tips=["Gunakan /dm untuk memilih arena, /lobby untuk keluar.","Setiap kill memberi score dan uang.","Ketik /cmds untuk melihat semua command.","Kill beruntun menambah bonus uang.","Anti-cheat aktif: cheat = kick instan.","Pakai /heal di lobby untuk isi health dan armour."];
+var ti=0,t=$("tip");function tip(){t.style.opacity=0;setTimeout(function(){t.textContent=tips[ti++%tips.length];t.style.opacity=1;},350);}tip();setInterval(tip,4200);
+// progress + scene control
+var cur=-1,p=0,real=false,sent=false,started=false;
+function scene(i){if(i===cur)return;cur=i;for(var k=0;k<S.length;k++){S[k].classList.remove("on");}void S[i].offsetWidth;S[i].classList.add("on");type(caps[i]);}
+function done(){if(sent)return;sent=true;document.body.classList.add("out");setTimeout(function(){if(window.cef&&cef.emit)cef.emit("loading:done");},1100);}
+function set(v){v=Math.min(100,Math.max(0,v));$("fill").style.width=v+"%";$("pct").textContent=Math.round(v);scene(Math.min(3,Math.floor(v/25.01)));if(v>=100)done();}
+window.setProgress=function(v){real=true;set(v);};
+scene(0);
+setTimeout(function(){document.body.classList.add("go");started=true;},300);
+setInterval(function(){if(!real&&started&&p<100){p=Math.min(100,p+.7+rnd()*.8);set(p);}},120);
+// music
+var a=$("bgm");a.volume=.4;$("vol").oninput=function(){a.volume=this.value/100;};
+$("mute").onclick=function(){if(a.paused)a.play().catch(function(){});else a.pause();};
+})();
+</script></body></html>
